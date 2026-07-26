@@ -1,0 +1,104 @@
+##SECTION - how the backend works:
+
+The main function of the backened is that is receives request from a client 
+and then it generates and responds back. 
+
+
+
+Split into 3 parts:
+* SERVER
+* APPLICATION
+* DATABASE
+
+
+SERVER = Is a computer that receives the request from a client & this computer contains 
+logic on how to respond to different request. MOST SERVERS RUN ON CLOUD
+
+DATABASE = is where all the information is stored. The application accesses the DB to get 
+all the information that is needed.
+
+APPLICATION = is the logic for what should happend, server receives request form user. Appllication 
+responds to said request with the logic in it, and puts in DB or gets stuff from DB. 
+
+
+# NOTE -> the client & server communicate with one another using an API. The API contains information
+on how a client should make a request and how the server must respond to request. Contains endpoints and DATA 
+formats that the server and client must follow. 
+
+
+---------------------------------------------------------------------------------
+
+
+##SECTION - File layered architectur (in order):
+
+1.) schemea - Describes shape of each item. Shape of your data and how people must send their request. 
+2.) storage - Database. You have two files (ONE FOR MAKING DB AND SECOND FOR ACTIONS TO DB) -> when you have functions to add, delete, get user by id in DB. You create your DB in here too 
+3.) service - The logic, combines storage and schema functions into a new one. Call outside APIS and libraries these r the function router calls 
+4.) router - API endpoints URL, catch incoming web request, web framework. Call function when certain events happen
+
+
+#NOTE MORE NOTES: https://app.notion.com/p/REST-API-35a42fd4d2a18072b7a7d0abb7773851
+
+
+
+
+---------------------------------------------------------------------------------
+
+
+##SECTION - How backend works in a DEEPER lvl: 
+
+APIS -> this is how it starts, its the glue to the front end (receives trigger) & calls backend function.
+
+TOOLS:
+* office zero -> authentication
+* stripe -> payment 
+
+
+
+# REVIEW - BACKEND MAPPING
+
+* Schema
+  - Describes the shape/structure of your data.
+  - Defines what fields are required, their data types, and validates incoming requests.
+
+* Storage / Database
+  - MySQL, PostgreSQL
+  - Stores persistent data on disk.
+
+* Cache
+  - Redis
+  - Stores frequently used data in memory (RAM) for much faster access than a database.
+
+* Service
+  - Contains the business logic.
+  - Combines database operations, schema validation, external APIs, and libraries.
+  - These are the functions that the router calls.
+
+* Router
+  - Flask, FastAPI, Django (web frameworks)
+  - Maps incoming URLs/HTTP requests to Python functions (API endpoints).
+
+* ORM (Object Relational Mapper)
+  - SQLAlchemy, Django ORM
+  - Lets you interact with the database using Python objects instead of writing raw SQL.
+
+* Containerization
+  - Docker
+  - Packages your application and all its dependencies into a container so it runs the same everywhere.
+  - Provides an isolated Linux environment.
+
+* Container Orchestration (not always needed)
+  - Kubernetes
+  - Manages many Docker containers across one or more servers.
+  - Handles scaling, restarts, load balancing, and deployments.
+
+* Cloud Provider
+  - AWS, Azure, Google Cloud (GCP)
+  - Provides servers, databases, networking, storage, etc.
+
+* Infrastructure as Code
+  - Terraform
+  - Lets you create and manage cloud infrastructure by writing code instead of clicking through the cloud provider's dashboard.
+
+
+---------------------------------------------------------------------------------
